@@ -1,6 +1,6 @@
 # Deployment evidence — GitOps Release Platform
 
-Updated: 2026-10-13
+Updated: 2026-12-23
 
 This is an evidence log, not a claim of production deployment. It records what is verified in the repository and identifies the cloud-side evidence still required.
 
@@ -14,9 +14,15 @@ This is an evidence log, not a claim of production deployment. It records what i
 | Kubernetes manifests | Static configuration present | `k8s/base/` and dev/prod Kustomize overlays |
 | Argo CD | Static configuration present | `gitops/application-dev.yaml` |
 | GKE Terraform | Added in this milestone | `infra/gcp/` |
-| Live GCP resources | Pending | No GCP project or authenticated `gcloud` session was available during validation |
-| Live Argo CD sync | Pending | Requires a live cluster, Argo CD installation, and image pull access |
-| Rollback evidence | Pending | Requires a deployed revision and controlled Git revert |
+| Argo CD sync on a local cluster | Verified | kind (Kubernetes 1.37), Argo CD v3.6.7: `Synced` and `Healthy` |
+| Endpoints through the Service | Verified | `/`, `/healthz`, `/readyz`, `/api/v1/release` answered |
+| Drift correction | Verified | A manual scale to 0 and a deleted Service were both restored automatically |
+| Live GCP resources | Not applied | Needs a billed Google Cloud project |
+| Rollback by Git revert | Pending | Needs a second pushed revision |
+
+The first sync found a real bug: with a read-only root filesystem, gunicorn had no writable directory and the pods crash-looped. The base manifest now mounts an `emptyDir` at `/tmp`. During this run the same change was applied through an Argo CD patch, because it was not yet pushed.
+
+The image was built locally and loaded into the cluster; no image was pulled from a registry.
 
 ## Required cloud evidence after apply
 
@@ -52,4 +58,4 @@ Capture these minimum artifacts:
 
 ## Resume-claim gate
 
-Do not write “deployed to GKE,” “implemented GitOps rollback,” or similar claims until the corresponding live evidence above has been captured. Until then, accurate wording is: “Built and locally validated a Terraform/GKE and Argo CD deployment path.”
+Do not write “deployed to GKE” or “implemented GitOps rollback” until that evidence has been captured. Accurate wording today: “Deployed with Argo CD to a local Kubernetes cluster with automatic drift correction; wrote Terraform for GKE.”

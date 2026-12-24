@@ -24,12 +24,12 @@ I build **software across AI/ML, cloud and data** that is measured, secure and r
 
 | | Project | What it shows | Stack |
 | :---: | --- | --- | --- |
-| 🛡️ | **[RAG Security Testbed](https://github.com/suhanapatel24/rag-security-testbed)** | 12 prompt-injection attacks vs. 3 defence layers: attack success **100% → 0%**, with false positives reported | Python · LLM security · Pytest |
-| 💸 | **[RAG Cost Optimizer](https://github.com/suhanapatel24/rag-cost-optimizer)** | Semantic cache + cost-aware model routing: **97% lower LLM cost** in a 300-query benchmark, 0 wrong cache reuses | Python · scikit-learn · NumPy |
+| 🛡️ | **[RAG Security Testbed](https://github.com/suhanapatel24/rag-security-testbed)** | 12 prompt-injection attacks vs. 3 defence layers: on Llama 3.2 3B, attacks that got through fell from **5 of 12 to 0**, with the cost in accuracy reported | Python · LLM security · Pytest |
+| 💸 | **[RAG Cost Optimizer](https://github.com/suhanapatel24/rag-cost-optimizer)** | Semantic cache + cost-aware model routing: **95% lower cost** on a 300-query benchmark with local Llama models, 0 wrong cache reuses | Python · scikit-learn · NumPy |
 | ⚖️ | **[LLM Eval Harness](https://github.com/suhanapatel24/llm-eval-harness)** | A judge with 100% human agreement still flipped **62%** of verdicts on padded answers; bias tests + a fix | Python · LLM-as-a-judge · IR metrics |
 | 🌋 | **[Volcano Activity Prediction](https://github.com/suhanapatel24/volcano-activity-prediction)** | 9,918 Smithsonian eruption records, leakage-safe group holdout: **0.741 MAE**, **78.3%** accuracy | Pandas · Random Forest |
 | 🎯 | **[AI Job Match Agent](https://github.com/suhanapatel24/ai-job-match-agent)** | Ranks jobs from Greenhouse / Lever / Ashby against a resume, explains each score, exports an Excel tracker | NLP · TF-IDF · openpyxl |
-| ☁️ | **[GKE GitOps Platform](https://github.com/suhanapatel24/gke-gitops-platform)** | Terraform-provisioned GKE, Argo CD GitOps delivery, GitHub Actions CI | GCP · Kubernetes · Terraform |
+| ☁️ | **[GitOps Release Platform](https://github.com/suhanapatel24/suhanapatel24/tree/main/gitops-platform)** | Argo CD delivery with automatic drift correction on a local Kubernetes cluster; Terraform for GKE | GCP · Kubernetes · Terraform |
 
 <details>
 <summary><b>More projects</b></summary>

@@ -52,3 +52,9 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp   # gunicorn needs a writable directory; the root filesystem is read-only
+      volumes:
+        - name: tmp
+          emptyDir: {}
